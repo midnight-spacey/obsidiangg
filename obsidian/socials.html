@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>obsidian.gg | socials</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Mulish -->
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;800&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Mulish", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--bg, #020617);
+      color: var(--text, #ffffff);
+      display: flex;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 520px;
+      background: var(--card, rgba(255,255,255,0.05));
+      border-radius: 18px;
+      padding: 36px;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .sub {
+      color: #c7d2fe;
+      margin-bottom: 28px;
+      font-size: 0.95rem;
+    }
+
+    .social {
+      display: block;
+      text-decoration: none;
+      margin-bottom: 14px;
+      padding: 14px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.06);
+      color: white;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+
+    .social:hover {
+      transform: translateY(-2px);
+      background: rgba(255,255,255,0.1);
+    }
+
+    .buttons {
+      margin-top: 24px;
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    button {
+      padding: 10px 22px;
+      border-radius: 999px;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+      color: white;
+      background: linear-gradient(90deg, var(--accent, #7c3aed), #4f46e5);
+    }
+
+    footer {
+      margin-top: 26px;
+      font-size: 0.75rem;
+      color: #94a3b8;
+    }
+  </style>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7824556868640378"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+
+  <div class="card">
+    <h1>socials</h1>
+    <div class="sub">connect with obsidian.gg</div>
+
+    <!-- YouTube -->
+    <a class="social" href="https://www.youtube.com/channel/UCvXuvD-danx4M-05aQhQexQ" target="_blank">
+      YouTube
+    </a>
+
+    <!-- Email -->
+    <a class="social" href="mailto:obsidiancc@aula.edu.plo">
+      Email
+    </a>
+
+    <!-- X (Twitter) -->
+    <a class="social" href="https://x.com/obsidiancc_ubg" target="_blank">
+      X (Twitter)
+    </a>
+
+    <div class="buttons">
+      <button onclick="location.href='index.html'">home</button>
+      <button onclick="location.href='settings.html'">settings</button>
+    </div>
+
+    <footer>© 2026 obsidian.gg</footer>
+  </div>
+
+  <!-- Apply saved theme -->
+  <script>
+    document.documentElement.setAttribute(
+      "data-theme",
+      localStorage.theme || "black"
+    );
+  </script>
+
+</body>
+</html>

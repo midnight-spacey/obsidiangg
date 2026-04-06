@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>obsidian.gg | settings</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Mulish -->
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;800&display=swap" rel="stylesheet">
+
+  <link id="favicon" rel="icon" href="favicon.ico">
+
+  <style>
+    * {
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:"Mulish", sans-serif;
+    }
+
+    body {
+      min-height:100vh;
+      background: radial-gradient(circle at top, #1a1a2e, #0b0b14 70%);
+      color:white;
+      display:flex;
+      justify-content:center;
+      padding:30px 16px;
+    }
+
+    .card {
+      width:100%;
+      max-width:560px;
+      background:rgba(255,255,255,0.05);
+      border-radius:18px;
+      padding:36px;
+    }
+
+    h1 {
+      font-size:2.2rem;
+      font-weight:800;
+      margin-bottom:6px;
+    }
+
+    .sub {
+      color:#c7d2fe;
+      margin-bottom:26px;
+    }
+
+    .setting {
+      background:rgba(255,255,255,0.06);
+      border-radius:14px;
+      padding:16px;
+      margin-bottom:14px;
+    }
+
+    .setting strong {
+      display:block;
+      margin-bottom:6px;
+    }
+
+    .setting small {
+      color:#a5b4fc;
+      display:block;
+      margin-top:4px;
+      font-size:0.8rem;
+    }
+
+    input, button {
+      width:100%;
+      margin-top:8px;
+      padding:10px 14px;
+      border-radius:10px;
+      border:none;
+      font-size:0.9rem;
+    }
+
+    button {
+      cursor:pointer;
+      font-weight:600;
+      color:white;
+      background:linear-gradient(90deg,#7c3aed,#4f46e5);
+    }
+
+    .toggle {
+      background:#0f172a;
+      color:white;
+    }
+
+    .row {
+      display:flex;
+      gap:10px;
+      margin-top:20px;
+    }
+
+    .row button {
+      flex:1;
+    }
+
+    footer {
+      margin-top:26px;
+      text-align:center;
+      font-size:0.75rem;
+      color:#94a3b8;
+    }
+
+    /* Debug panel */
+    #debug {
+      display:none;
+      margin-top:20px;
+      padding:14px;
+      border-radius:12px;
+      background:#020617;
+      font-size:0.8rem;
+      color:#a5b4fc;
+      line-height:1.6;
+    }
+  </style>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7824556868640378"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+
+<div class="card">
+  <h1>settings</h1>
+  <div class="sub">customize your obsidian.gg experience</div>
+
+  <!-- TAB TITLE -->
+  <div class="setting">
+    <strong>tab title</strong>
+    <input id="tabTitle" placeholder="enter a custom tab title">
+    <button class="toggle" onclick="setTitle()">apply</button>
+    <small>changes the page title</small>
+  </div>
+
+  <!-- FAVICON -->
+  <div class="setting">
+    <strong>favicon url</strong>
+    <input id="favUrl" placeholder="paste image link (.ico / .png)">
+    <button class="toggle" onclick="setFavicon()">apply</button>
+    <small>sets a custom favicon</small>
+  </div>
+
+  <!-- ABOUT:BLANK -->
+  <div class="setting">
+    <strong>about:blank launcher</strong>
+    <button onclick="launchBlank()">open site in new blank tab</button>
+    <small>opens the site inside a new tab</small>
+  </div>
+
+  <!-- PARTICLES -->
+  <div class="setting">
+    <strong>particles</strong>
+    <button class="toggle" onclick="toggleParticles()">toggle particles</button>
+    <small>disables background animations</small>
+  </div>
+
+  <!-- PERFORMANCE MODE -->
+  <div class="setting">
+    <strong>performance mode</strong>
+    <button onclick="togglePerf()">enable / disable</button>
+    <small>reduces animations & shows debug menu</small>
+  </div>
+
+  <!-- DEBUG -->
+  <div id="debug">
+    <strong>debug panel</strong><br>
+    user agent: <span id="ua"></span><br>
+    screen: <span id="res"></span><br>
+    particles: <span id="dbgParticles"></span><br>
+    performance mode: <span id="dbgPerf"></span>
+  </div>
+
+  <!-- SURPRISE -->
+  <div class="setting">
+    <strong>accent glow</strong>
+    <button class="toggle" onclick="randomTheme()">random accent glow</button>
+    <small>just for fun</small>
+  </div>
+
+  <div class="row">
+    <button onclick="location.href='index.html'">back</button>
+    <button onclick="location.href='math.html'">games</button>
+  </div>
+
+  <footer>© 2026 obsidian.gg</footer>
+</div>
+
+<script>
+  /* Leave site warning */
+  window.addEventListener("beforeunload", e => {
+    e.preventDefault();
+    e.returnValue = "";
+  });
+
+  /* Title */
+  function setTitle() {
+    document.title = document.getElementById("tabTitle").value || document.title;
+  }
+
+  /* Favicon */
+  function setFavicon() {
+    const url = document.getElementById("favUrl").value;
+    if (url) document.getElementById("favicon").href = url;
+  }
+
+  /* about:blank launcher */
+  function launchBlank() {
+    const w = window.open("about:blank");
+    if (!w) return;
+    w.document.write(`<iframe src="${location.origin}" style="border:none;width:100vw;height:100vh;"></iframe>`);
+  }
+
+  /* Particles */
+  function toggleParticles() {
+    localStorage.particles = localStorage.particles === "off" ? "on" : "off";
+    alert("particles: " + localStorage.particles);
+  }
+
+  /* Performance mode */
+  function togglePerf() {
+    localStorage.perf = localStorage.perf === "on" ? "off" : "on";
+    document.getElementById("debug").style.display =
+      localStorage.perf === "on" ? "block" : "none";
+    updateDebug();
+  }
+
+  function updateDebug() {
+    document.getElementById("ua").textContent = navigator.userAgent;
+    document.getElementById("res").textContent = screen.width + "x" + screen.height;
+    document.getElementById("dbgParticles").textContent = localStorage.particles || "on";
+    document.getElementById("dbgPerf").textContent = localStorage.perf || "off";
+  }
+
+  /* Surprise */
+  function randomTheme() {
+    document.body.style.filter =
+      `hue-rotate(${Math.floor(Math.random()*360)}deg)`;
+  }
+
+  updateDebug();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>obsidian.gg</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Mulish -->
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;800&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Mulish", sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      background: radial-gradient(circle at top, #1a1a2e, #0b0b14 70%);
+      color: white;
+      overflow: hidden;
+    }
+
+    /* Update Screen */
+    #update-screen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+    }
+
+    .update-card {
+      max-width: 600px;
+      width: 90%;
+      padding: 40px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.1);
+      text-align: center;
+      position: relative;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .update-card.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .update-card.hide {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: none;
+      border: none;
+      color: white;
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    .update-content h2 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+    }
+
+    .updates {
+      text-align: left;
+      margin-top: 20px;
+    }
+
+    .updates h3 {
+      margin-bottom: 10px;
+    }
+
+    .updates ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .updates li {
+      margin-bottom: 8px;
+    }
+
+    /* Floating particles (CSS only, VERY fast) */
+    .particle {
+      position: fixed;
+      bottom: -20px;
+      width: 4px;
+      height: 4px;
+      background: rgba(167, 139, 250, 0.6);
+      border-radius: 50%;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(0); opacity: 0; }
+      to { transform: translateY(-120vh); opacity: 1; }
+    }
+
+    .container {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      z-index: 2;
+      padding: 20px;
+    }
+
+    .card {
+      max-width: 520px;
+      width: 100%;
+      padding: 48px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.05);
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 2.6rem;
+      font-weight: 800;
+    }
+
+    #type {
+      background: linear-gradient(90deg, #8b5cf6, #6366f1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      border-right: 2px solid #a78bfa;
+      padding-right: 6px;
+    }
+
+    .tagline {
+      margin-top: 14px;
+      color: #c7d2fe;
+      font-size: 1rem;
+    }
+
+    .buttons {
+      margin-top: 30px;
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    button {
+      padding: 12px 26px;
+      border-radius: 999px;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .primary {
+      background: linear-gradient(90deg, #7c3aed, #4f46e5);
+      color: white;
+    }
+
+    .secondary {
+      background: rgba(255,255,255,0.08);
+      color: white;
+    }
+
+    footer {
+      margin-top: 26px;
+      font-size: 0.75rem;
+      color: #94a3b8;
+    }
+  </style>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7824556868640378"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+
+  <!-- Update Screen -->
+  <div id="update-screen">
+    <div class="update-card">
+      <button class="close-btn" onclick="closeUpdate()">&times;</button>
+      <div class="update-content">
+        <h2>welcome/welcome back!</h2>
+        <div class="updates">
+          <h3>a new update has been released:</h3>
+          <ul>
+            <li>obsidian.gg v1.2</li>
+            <li>changed:</li>
+            <li>this ui</li>
+            <li>removed:</li>
+            <li>nothing</li>
+            <li>fixed:</li>
+            <li>bugs</li>
+            <li>added:</li>
+            <li>ads, i get more money from it and they are nicer to u😁</li>
+            <li>a update screen</li>
+          
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Particles -->
+  <script>
+    for (let i = 0; i < 35; i++) {
+      const p = document.createElement("div");
+      p.className = "particle";
+      p.style.left = Math.random() * 100 + "vw";
+      p.style.animationDuration = (8 + Math.random() * 8) + "s";
+      p.style.animationDelay = Math.random() * 5 + "s";
+      document.body.appendChild(p);
+    }
+  </script>
+
+  <div class="container">
+    <div class="card">
+      <h1>
+        welcome to
+        <span id="type"></span>
+      </h1>
+
+      <p class="tagline">a clean unblocked games experience</p>
+
+      <div class="buttons">
+        <button class="primary" onclick="location.href='math.html'">enter site</button>
+        <button class="secondary" onclick="location.href='learn.html'">learn more</button>
+        <button class="secondary" onclick="location.href='settings.html'">settings</button>
+        <button class="secondary" onclick="location.href='dmca.html'">dmca</button>
+        <button class="secondary" onclick="location.href='socials.html'">socials</button>
+      </div>
+
+      <footer>© 2026 obsidian.gg</footer>
+    </div>
+  </div>
+
+  <script>
+    /* Leave site warning */
+    window.addEventListener("beforeunload", e => {
+      e.preventDefault();
+      e.returnValue = "";
+    });
+
+    /* Typewriter (FAST) */
+    const words = [
+      "obsidian.gg",
+      "600+ games",
+      "your arcade",
+      "play anywhere",
+        "no ads, no trackers",
+        "peace",
+        "fun",
+        "freedom",
+        "obsidian.gg",
+        "unblocked games"
+    ];
+
+    const el = document.getElementById("type");
+    let w = 0, c = 0, del = false;
+
+    function loop() {
+      const word = words[w];
+      el.textContent = del
+        ? word.slice(0, --c)
+        : word.slice(0, ++c);
+
+      if (!del && c === word.length) setTimeout(() => del = true, 900);
+      if (del && c === 0) { del = false; w = (w + 1) % words.length; }
+
+      setTimeout(loop, del ? 50 : 90);
+    }
+    loop();
+
+    // Update Screen Logic
+    function closeUpdate() {
+      const card = document.querySelector('.update-card');
+      card.classList.add('hide');
+      setTimeout(() => {
+        document.getElementById('update-screen').style.display = 'none';
+        localStorage.setItem('updateSeen', 'true');
+      }, 500);
+    }
+
+    // Check if update screen has been seen
+    if (!localStorage.getItem('updateSeen')) {
+      setTimeout(() => {
+        document.querySelector('.update-card').classList.add('show');
+      }, 100);
+    } else {
+      document.getElementById('update-screen').style.display = 'none';
+    }
+  </script>
+
+</body>
+</html>
